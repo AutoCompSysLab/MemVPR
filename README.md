@@ -2,7 +2,13 @@
 
 # MemVPR: A Plug-In Token Memory for Sequence-Aware Visual Place Recognition
 
-Official PyTorch implementation (**RiTA 2026**)
+**Seonmo Kim**<sup>1</sup>, **Won Shik Jang**<sup>1</sup>, **Jaewoo Kim**<sup>1</sup>, **Suji Jang**<sup>1</sup>, and **Ue-Hwan Kim**<sup>1,2*</sup>
+
+<sup>1</sup>Department of AI, Gwangju Institute of Science and Technology (GIST), Gwangju, Republic of Korea<br>
+<sup>2</sup>GIST InnoCORE AI-Nano Convergence Institute for Early Detection of Neurodegenerative Diseases, GIST, Gwangju, Republic of Korea<br>
+<sub><sup>*</sup>Corresponding author: <code>uehwan@gist.ac.kr</code></sub>
+
+*14th International Conference on Robot Intelligence Technology and Applications (RiTA 2026)*
 
 [![Conference](https://img.shields.io/badge/RiTA-2026-1f6feb?style=flat-square)](#citation)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.1-ee4c2c?style=flat-square&logo=pytorch&logoColor=white)](#setup)
@@ -16,24 +22,11 @@ Official PyTorch implementation (**RiTA 2026**)
 
 ## Overview
 
-**MemVPR** is a lightweight plug-in module that adds sequence-awareness to frozen single-image Visual Place Recognition (VPR) models without full-sequence spatio-temporal encoding. Keeping the pretrained backbone and descriptor head frozen, it consists of:
+Official PyTorch implementation of **MemVPR** (DINOv2 + SALAD), a lightweight plug-in module that adds sequence-awareness to frozen single-image Visual Place Recognition (VPR) models without full-sequence spatio-temporal encoding. Keeping the pretrained backbone and descriptor head frozen, it consists of:
 
 - **Token Memory** ([`models/memvpr/tokenmem.py`](models/memvpr/tokenmem.py)): A fixed-size memory buffer updated with a training-free scoring rule combining CLS-conditioned relevance, novelty against the current frame, and exponential temporal decay.
 - **MemFormer** ([`models/memvpr/memformer.py`](models/memvpr/memformer.py)): A hybrid attention block with parameter-free spatio-temporal Fourier positional encoding that fuses retained memory tokens with the current frame.
 - **Identity-Initialized Stabilization** ([`vpr_model.py`](vpr_model.py)): Zero-initialized gated residuals at the token level and learnable residual interpolation at the descriptor level to preserve the frozen baseline operating point.
-
-## Results
-
-Recall@1 / R@5 / R@10 (%) on sequential VPR benchmarks ($T=3$, $224 \times 224$ for single-image backbones and MemVPR):
-
-| Method | MSLS Sequence | Oxford RobotCar | Nordland |
-| :--- | :---: | :---: | :---: |
-| DINOv2 SALAD | 89.9 / 93.9 / 95.5 | 92.2 / 97.5 / 98.7 | 59.8 / 75.4 / 80.9 |
-| **DINOv2 SALAD + MemVPR** | **90.8** / **94.6** / **95.7** | **92.4** / 97.5 / 98.7 | **67.4** / **80.4** / **84.9** |
-| ImAge | 91.1 / 94.4 / 95.8 | 92.2 / **97.9** / **98.9** | 66.8 / 81.5 / 84.9 |
-| **ImAge + MemVPR** | **92.5** / **95.3** / **96.1** | **92.7** / 97.7 / 98.8 | **69.1** / **82.0** / **85.9** |
-
-> *This repository contains the DINOv2 + SALAD implementation. See the paper for full comparisons against dedicated sequence models (`SeqVLAD`, `Spatio-Temporal SeqVPR`), latency/memory overhead, and ablations.*
 
 ## Setup
 
@@ -102,12 +95,15 @@ python bench.py
 
 ## Citation
 
+If you find this code useful in your research, please consider citing:
+
 ```bibtex
 @inproceedings{kim2026memvpr,
   title     = {MemVPR: A Plug-In Token Memory for Sequence-Aware Visual Place Recognition},
-  author    = {Kim, Seonmo and TODO},
-  booktitle = {International Conference on Robot Intelligence Technology and Applications (RiTA)},
-  year      = {2026}
+  author    = {Kim, Seonmo and Jang, Won Shik and Kim, Jaewoo and Jang, Suji and Kim, Ue-Hwan},
+  booktitle = {Proceedings of the 14th International Conference on Robot Intelligence Technology and Applications (RiTA)},
+  year      = {2026},
+  address   = {Daejeon, Republic of Korea}
 }
 ```
 
