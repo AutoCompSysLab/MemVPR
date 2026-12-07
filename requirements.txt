@@ -1,0 +1,17 @@
+# Install PyTorch and torchvision matching your CUDA version first:
+#   https://pytorch.org/get-started/locally/
+torch==2.1.0
+torchvision==0.16.0
+numpy==1.26.4
+scipy
+scikit-learn
+pillow
+pyyaml
+tqdm
+pandas==2.1.3
+prettytable==3.9.0
+pytorch-lightning==2.1.2
+pytorch-metric-learning==2.3.0
+torchmetrics==1.2.0
+# For retrieval indexing, install either faiss-gpu (matching your CUDA build) or faiss-cpu:
+faiss-cpu

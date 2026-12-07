@@ -1,0 +1,89 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Packaging / build artifacts
+.Python
+build/
+dist/
+downloads/
+eggs/
+.eggs/
+wheels/
+*.egg-info/
+*.egg
+MANIFEST
+
+# Virtual environments
+.env
+.venv/
+venv/
+env/
+ENV/
+
+# Testing / tooling caches
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+
+# Pretrained weights & checkpoints
+dino_salad/
+weights/
+checkpoints/
+*.ckpt
+*.pth
+*.pt
+*.safetensors
+*.bin
+*.onnx
+
+# Datasets, ground-truth arrays & descriptor caches
+data/
+datasets/
+cache/
+*.cache
+*.npy
+*.npz
+*.pkl
+*.h5
+*.hdf5
+
+# Logs, training runs & evaluation outputs
+logs/
+logs_seq/
+lightning_logs/
+runs/
+outputs/
+wandb/
+*.log
+*.tfevents*
+SALAD.preds.txt
+topk_dumps/
+topk_dumps*/
+failure_cases/
+failure_cases*/
+
+# Papers, archives & scratch scripts
+*.pdf
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+pdf_extracted.txt
+tmp_*.py
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
