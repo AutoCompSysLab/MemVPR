@@ -31,7 +31,7 @@ Official PyTorch implementation of **MemVPR** (DINOv2 + SALAD), a lightweight pl
 ## Setup
 
 ```bash
-git clone https://github.com/Seonmo-Kim-GIST/MemVPR.git
+git clone https://github.com/AutoCompSysLab/MemVPR.git
 cd MemVPR
 
 conda env create -f environment.yml
